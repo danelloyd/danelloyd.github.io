@@ -1,82 +1,1076 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Dane Lloyd - Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dane Lloyd | Professional Portfolio</title>
+
+    <meta name="description" content="Dane Lloyd's professional portfolio featuring sport management, applied analytics, baseball operations, and academic research.">
+
     <style>
+        :root {
+            --navy: #003057;
+            --deep-navy: #041E42;
+            --light-blue: #7CADD3;
+            --background: #F4F7FA;
+            --white: #FFFFFF;
+            --text: #263547;
+            --muted: #64748B;
+            --border: #DFE7EF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
-            text-align: center;
             margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        a {
+            text-decoration: none;
         }
 
         .container {
-            max-width: 800px;
-            margin: 50px auto;
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
         }
 
-        img {
-            width: 180px;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 50%;
+        /* NAVIGATION */
+
+        header {
+            background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
-        h1 {
-            color: #1f4e79;
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            gap: 20px;
         }
 
-        h2 {
-            color: #1f4e79;
-            margin-top: 35px;
-        }
-
-        .resume-button {
-            display: inline-block;
-            background-color: #1f4e79;
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
             color: white;
-            padding: 12px 25px;
-            text-decoration: none;
-            border-radius: 5px;
+            letter-spacing: 1px;
         }
 
-        .resume-button:hover {
-            background-color: #163a5c;
+        .logo span {
+            color: var(--light-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--light-blue);
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            background: linear-gradient(
+                125deg,
+                var(--deep-navy),
+                var(--navy)
+            );
+            color: white;
+            padding: 95px 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .eyebrow {
+            color: var(--light-blue);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 70px);
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+
+        .hero h2 {
+            font-size: 23px;
+            font-weight: 400;
+            color: #D8E7F4;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            color: #D3DFEB;
+            font-size: 17px;
+            max-width: 650px;
+        }
+
+        .location {
+            color: var(--light-blue);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .profile-image {
+            width: 100%;
+            max-width: 310px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 5px solid rgba(255,255,255,0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            display: block;
+            margin: auto;
+        }
+
+        /* BUTTONS */
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 23px;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            background: var(--light-blue);
+            color: var(--deep-navy);
+        }
+
+        .button-outline {
+            border: 1px solid var(--light-blue);
+            color: white;
+        }
+
+        .button-navy {
+            background: var(--navy);
+            color: white;
+        }
+
+        .button-secondary {
+            border: 1px solid var(--navy);
+            color: var(--navy);
+        }
+
+        /* PROFESSIONAL FOCUS */
+
+        .focus-strip {
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+        }
+
+        .focus-item {
+            padding: 30px 15px;
+        }
+
+        .focus-item h3 {
+            color: var(--navy);
+            margin-bottom: 5px;
+            font-size: 19px;
+        }
+
+        .focus-item p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 75px 0;
+        }
+
+        .section-white {
+            background: white;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-label {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #456D91;
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 34px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            max-width: 750px;
+        }
+
+        /* CARDS */
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .two-column-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(4,30,66,0.04);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(4,30,66,0.08);
+        }
+
+        .card h3 {
+            color: var(--navy);
+            font-size: 21px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        .card-category {
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #456D91;
+            margin-bottom: 12px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 20px 0;
+        }
+
+        .tag {
+            background: #E8EFF6;
+            color: var(--navy);
+            padding: 5px 11px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ABOUT */
+
+        .about-text {
+            max-width: 900px;
+            font-size: 17px;
+        }
+
+        /* EXPERIENCE */
+
+        .experience-item {
+            background: white;
+            border-left: 4px solid var(--light-blue);
+            border-radius: 0 10px 10px 0;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+        }
+
+        .experience-item h3 {
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+
+        .role {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .date {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .experience-item p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* RESUMES */
+
+        .resume-card {
+            display: flex;
+            flex-direction: column;
+            border-top: 4px solid var(--navy);
+        }
+
+        .resume-card .button-group {
+            margin-top: auto;
+            padding-top: 12px;
+        }
+
+        /* CONTACT */
+
+        .contact-section {
+            background: var(--deep-navy);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .contact-section p {
+            color: #D3DFEB;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+
+        .contact-section .button-group {
+            justify-content: center;
+        }
+
+        footer {
+            background: #03152E;
+            color: #A9BFD4;
+            padding: 24px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* ACCESSIBILITY */
+
+        a:focus-visible {
+            outline: 3px solid var(--light-blue);
+            outline-offset: 5px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 850px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 35px;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero .button-group {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .profile-image {
+                max-width: 230px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 12px 18px;
+            }
+
+            html {
+                scroll-padding-top: 155px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .two-column-grid,
+            .focus-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .focus-item {
+                border-bottom: 1px solid var(--border);
+                padding: 20px;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 23px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- NAVIGATION -->
 
-    <img src="profile.png" alt="Professional Photo">
+<header>
+    <nav class="container">
+        <a class="logo" href="#home">DL<span>.</span></a>
 
-    <h1>Dane Lloyd</h1>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#resumes">Résumés</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+</header>
 
-    <p><strong>Sport Management | Concentration in Applied Analytics</strong></p>
+<main>
 
-    <h2>About Me</h2>
+<!-- HOMEPAGE -->
 
-    <p>
-        I am a graduate student pursuing a Master’s in Sport Management with a concentration in Applied Analytics. I am looking to use my analytical and problem-solving skills to gain hands-on experience in the sports industry and apply data-driven insights to real-world challenges. I am eager to contribute to an organization while continuing to develop my skills and knowledge in sports analytics.
-    </p>
+<section class="hero" id="home">
+    <div class="container hero-content">
 
-    <h2>Resume</h2>
+        <div>
+            <p class="eyebrow">
+                Sport Management | Research | Analytics
+            </p>
 
-    <p>
-        Click below to view my resume.
-    </p>
+            <h1>Dane Lloyd</h1>
 
-    <a class="resume-button" href="Resume.pdf" target="_blank">
-        View My Resume
-    </a>
+            <h2>
+                Graduate Student &amp; Sport Industry Professional
+            </h2>
 
+            <p class="hero-description">
+                Combining sport business, applied analytics,
+                research, and professional experience to
+                support data-driven decision-making and
+                meaningful innovation within the sport industry.
+            </p>
+
+            <p class="location">
+                Old Dominion University | Norfolk, Virginia
+            </p>
+
+            <div class="button-group">
+                <a class="button button-primary" href="#projects">
+                    Explore My Work
+                </a>
+
+                <a class="button button-outline" href="#resumes">
+                    View My Résumés
+                </a>
+            </div>
+        </div>
+
+        <div>
+            <img
+                src="profile.png"
+                alt="Professional headshot of Dane Lloyd"
+                class="profile-image"
+            >
+        </div>
+
+    </div>
+</section>
+
+<!-- PROFESSIONAL FOCUS -->
+
+<div class="focus-strip">
+    <div class="container focus-grid">
+
+        <div class="focus-item">
+            <h3>Sport Management</h3>
+            <p>Operations, business and leadership</p>
+        </div>
+
+        <div class="focus-item">
+            <h3>Applied Analytics</h3>
+            <p>Data analysis and decision-making</p>
+        </div>
+
+        <div class="focus-item">
+            <h3>Academic Research</h3>
+            <p>Evidence-based sport management</p>
+        </div>
+
+    </div>
 </div>
+
+<!-- ABOUT ME -->
+
+<section id="about" class="section-white">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">Get to know me</p>
+            <h2>About Me</h2>
+        </div>
+
+        <div class="about-text">
+            <p>
+                I am a graduate student at Old Dominion
+                University pursuing a Master of Science in
+                Sport Management with a concentration in
+                Applied Analytics. I previously earned my
+                Bachelor of Business Administration in
+                Marketing from James Madison University.
+            </p>
+
+            <p>
+                My professional interests center on the
+                intersection of sport business, baseball
+                operations, research, and data analytics.
+                Through my academic coursework and professional
+                experience, I am developing the ability to
+                translate data and research into practical
+                solutions for organizations within the sport
+                industry.
+            </p>
+
+            <p>
+                I am particularly interested in professional
+                baseball, organizational strategy, operational
+                efficiency, and the application of analytics
+                to business and management decisions.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">Academic background</p>
+            <h2>Education</h2>
+        </div>
+
+        <div class="two-column-grid">
+
+            <article class="card">
+                <p class="card-category">Graduate Education</p>
+
+                <h3>Old Dominion University</h3>
+
+                <p>
+                    <strong>Master of Science in Sport Management</strong>
+                </p>
+
+                <p>Concentration in Applied Analytics</p>
+                <p>Expected Graduation: May 2027</p>
+
+                <div class="tags">
+                    <span class="tag">Sport Analytics</span>
+                    <span class="tag">Research</span>
+                    <span class="tag">Sport Business</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <p class="card-category">Undergraduate Education</p>
+
+                <h3>James Madison University</h3>
+
+                <p>
+                    <strong>Bachelor of Business Administration</strong>
+                </p>
+
+                <p>Major: Marketing</p>
+                <p>Minor: Entrepreneurship</p>
+                <p>Graduated: May 2022</p>
+
+                <div class="tags">
+                    <span class="tag">Marketing</span>
+                    <span class="tag">Business</span>
+                    <span class="tag">Entrepreneurship</span>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">Professional development</p>
+            <h2>Experience &amp; Leadership</h2>
+
+            <p>
+                Professional experience across baseball,
+                event operations, organizational leadership,
+                and business management.
+            </p>
+        </div>
+
+        <article class="experience-item">
+            <h3>Norfolk Tides</h3>
+            <p class="role">Incoming Assistant Operations Intern</p>
+            <p class="date">Beginning February 2027</p>
+
+            <p>
+                Upcoming internship focused on professional
+                baseball operations and stadium management.
+            </p>
+        </article>
+
+        <article class="experience-item">
+            <h3>Norfolk Tides</h3>
+            <p class="role">Guest Services Representative</p>
+            <p class="date">2026 Season</p>
+
+            <p>
+                Supported game-day operations, fan experience,
+                stadium coordination, and guest services
+                within a Triple-A professional baseball organization.
+            </p>
+        </article>
+
+        <article class="experience-item">
+            <h3>ODU Graduate Sport Management Club</h3>
+            <p class="role">President</p>
+            <p class="date">2025 – Present</p>
+
+            <p>
+                Lead organizational operations, budgeting,
+                professional development initiatives,
+                networking opportunities, event planning,
+                and membership engagement.
+            </p>
+        </article>
+
+        <article class="experience-item">
+            <h3>Norfolk Yacht &amp; Country Club</h3>
+            <p class="role">Banquet Captain</p>
+            <p class="date">October 2024 – Present</p>
+
+            <p>
+                Lead event staff, coordinate event logistics,
+                manage client relationships, and support
+                efficient event execution.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<!-- RESEARCH AND PROJECTS -->
+
+<section id="projects" class="section-white">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">Research and applied analytics</p>
+            <h2>Featured Projects</h2>
+
+            <p>
+                A collection of academic research and
+                analytical projects exploring real-world
+                challenges within the sport industry.
+            </p>
+        </div>
+
+        <div class="card-grid">
+
+            <article class="card">
+                <p class="card-category">Applied Sport Analytics</p>
+
+                <h3>
+                    MLB Labor Relations &amp;
+                    the Potential 2027 Lockout
+                </h3>
+
+                <p>
+                    An analysis of public discourse surrounding
+                    MLB's proposed salary cap and potential
+                    labor stoppage using YouTube comments,
+                    sentiment analysis, and topic modeling.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">DistilBERT</span>
+                    <span class="tag">NLP</span>
+                    <span class="tag">LDA</span>
+                </div>
+
+                <p><strong>Detailed project page forthcoming.</strong></p>
+            </article>
+
+            <article class="card">
+                <p class="card-category">Academic Research</p>
+
+                <h3>
+                    Organizational Resilience in
+                    Sport-for-Development
+                </h3>
+
+                <p>
+                    Research examining organizational resource
+                    strategies, financial efficiency, and
+                    recovery among sport-for-development
+                    nonprofit organizations.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Nonprofit Research</span>
+                    <span class="tag">Resource Management</span>
+                    <span class="tag">Financial Analysis</span>
+                </div>
+
+                <p><strong>Research in progress.</strong></p>
+            </article>
+
+            <article class="card">
+                <p class="card-category">Baseball Analytics</p>
+
+                <h3>
+                    MLB Pitch Clock &amp;
+                    Veteran Pitcher Performance
+                </h3>
+
+                <p>
+                    An investigation of veteran pitcher
+                    performance before and after the
+                    implementation of MLB's pitch clock
+                    using statistical analysis and visualization.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">R</span>
+                    <span class="tag">Regression</span>
+                    <span class="tag">MLB Data</span>
+                    <span class="tag">Visualization</span>
+                </div>
+
+                <p><strong>Detailed project page forthcoming.</strong></p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- TECHNICAL SKILLS -->
+
+<section id="skills">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">Professional capabilities</p>
+            <h2>Skills &amp; Competencies</h2>
+        </div>
+
+        <div class="card-grid">
+
+            <article class="card">
+                <h3>Analytics &amp; Technology</h3>
+
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">R</span>
+                    <span class="tag">Microsoft Excel</span>
+                    <span class="tag">Statistical Analysis</span>
+                    <span class="tag">Regression</span>
+                    <span class="tag">Data Visualization</span>
+                    <span class="tag">Sentiment Analysis</span>
+                    <span class="tag">Topic Modeling</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Sport Management</h3>
+
+                <div class="tags">
+                    <span class="tag">Baseball Operations</span>
+                    <span class="tag">Game-Day Operations</span>
+                    <span class="tag">Event Management</span>
+                    <span class="tag">Fan Experience</span>
+                    <span class="tag">Project Management</span>
+                    <span class="tag">Budget Management</span>
+                </div>
+            </article>
+
+            <article class="card">
+                <h3>Business &amp; Leadership</h3>
+
+                <div class="tags">
+                    <span class="tag">Team Leadership</span>
+                    <span class="tag">Marketing</span>
+                    <span class="tag">Business Development</span>
+                    <span class="tag">CRM Management</span>
+                    <span class="tag">Client Relations</span>
+                    <span class="tag">Strategic Problem Solving</span>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROFESSIONAL RESUMES -->
+
+<section id="resumes" class="section-white">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="section-label">Professional qualifications</p>
+            <h2>Professional Résumés</h2>
+
+            <p>
+                Explore my professional experience and
+                qualifications across three distinct areas
+                of the sport industry.
+            </p>
+        </div>
+
+        <div class="card-grid">
+
+            <article class="card resume-card">
+                <h3>Sport Management</h3>
+
+                <p>
+                    Professional baseball, stadium operations,
+                    event management, organizational leadership,
+                    and strategic operations.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Operations</span>
+                    <span class="tag">Leadership</span>
+                    <span class="tag">Management</span>
+                </div>
+
+                <div class="button-group">
+                    <a class="button button-navy"
+                       href="resume-management.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View PDF
+                    </a>
+
+                    <a class="button button-secondary"
+                       href="resume-management.pdf"
+                       download>
+                        Download
+                    </a>
+                </div>
+            </article>
+
+            <article class="card resume-card">
+                <h3>Sport Research &amp; Analytics</h3>
+
+                <p>
+                    Academic research, statistical modeling,
+                    data visualization, and the application
+                    of analytics to sport business.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">R</span>
+                    <span class="tag">Research</span>
+                </div>
+
+                <div class="button-group">
+                    <a class="button button-navy"
+                       href="resume-analytics.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View PDF
+                    </a>
+
+                    <a class="button button-secondary"
+                       href="resume-analytics.pdf"
+                       download>
+                        Download
+                    </a>
+                </div>
+            </article>
+
+            <article class="card resume-card">
+                <h3>Sport Sales</h3>
+
+                <p>
+                    Business development, relationship
+                    management, client engagement,
+                    sales, and fan experience.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Sales</span>
+                    <span class="tag">CRM</span>
+                    <span class="tag">Client Relations</span>
+                </div>
+
+                <div class="button-group">
+                    <a class="button button-navy"
+                       href="resume-sales.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View PDF
+                    </a>
+
+                    <a class="button button-secondary"
+                       href="resume-sales.pdf"
+                       download>
+                        Download
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact-section">
+    <div class="container">
+
+        <h2>Let's Connect</h2>
+
+        <p>
+            I welcome opportunities to connect with sport
+            industry professionals, researchers, and
+            organizations interested in sport management,
+            baseball operations, and applied analytics.
+        </p>
+
+        <div class="button-group">
+
+            <a class="button button-primary"
+               href="mailto:danelloyd48@gmail.com">
+                Email Me
+            </a>
+
+            <a class="button button-outline"
+               href="https://github.com/danelloyd"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    © 2026 Dane Lloyd | Professional Portfolio
+</footer>
 
 </body>
 </html>
+
